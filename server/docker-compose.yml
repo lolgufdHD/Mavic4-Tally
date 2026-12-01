@@ -1,0 +1,31 @@
+# Cloud-Server unter tally.domain.de
+#   - tallyarbiter: empfängt die Daten vom Studio (Cloud Key) und bedient die Drohnen-App
+#   - caddy:        HTTPS mit Let's-Encrypt-Zertifikat + Passwortschutz
+services:
+  tallyarbiter:
+    build: .
+    restart: unless-stopped
+    environment:
+      - APPDATA=/data
+      - TZ=Europe/Berlin
+    volumes:
+      - ./ta-data:/data
+    # kein Port nach außen – nur Caddy spricht mit Tally Arbiter
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - tallyarbiter
+
+volumes:
+  caddy-data:
+  caddy-config:

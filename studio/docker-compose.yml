@@ -1,0 +1,26 @@
+# Studio-Rechner (im selben Netz wie der ATEM)
+#   - tallyarbiter: liest den ATEM aus, schickt alles an die Cloud
+#   - tls-bridge:   Tally Arbiter kann zur Cloud nur unverschlüsselt (http://host:port).
+#                   Die Brücke nimmt das lokal an und schickt es per HTTPS + Passwort weiter.
+#
+# Läuft Tally Arbiter bei dir schon als Desktop-App, brauchst du nur die tls-bridge
+# (dann bei ports "4456:4456" freigeben und in Tally Arbiter Host 127.0.0.1 eintragen).
+services:
+  tallyarbiter:
+    image: josephdadams/tallyarbiter:3.3.0
+    restart: unless-stopped
+    ports:
+      - "4455:4455"
+    environment:
+      - APPDATA=/data
+      - TZ=Europe/Berlin
+    volumes:
+      - ./ta-data:/data
+
+  tls-bridge:
+    image: caddy:2
+    restart: unless-stopped
+    # ports:
+    #   - "127.0.0.1:4456:4456"   # nur nötig, wenn Tally Arbiter außerhalb von Docker läuft
+    volumes:
+      - ./Caddyfile.bridge:/etc/caddy/Caddyfile:ro

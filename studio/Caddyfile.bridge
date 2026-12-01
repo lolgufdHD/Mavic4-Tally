@@ -1,0 +1,21 @@
+# TLS-Brücke im Studio: http://tls-bridge:4456  ->  https://tally.domain.de
+#
+# 1. tally.domain.de (3x) durch deine Domain ersetzen
+# 2. BASE64_HIER_EINTRAGEN durch "benutzer:passwort" in Base64 ersetzen:
+#      Linux/Mac:   printf 'drohne:DEIN-PASSWORT' | base64
+#      PowerShell:  [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("drohne:DEIN-PASSWORT"))
+
+{
+	admin off
+	auto_https off
+}
+
+:4456 {
+	reverse_proxy https://tally.domain.de {
+		header_up Host tally.domain.de
+		header_up Authorization "Basic BASE64_HIER_EINTRAGEN"
+		transport http {
+			tls_server_name tally.domain.de
+		}
+	}
+}

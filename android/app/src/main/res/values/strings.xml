@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Drone Tally</string>
+    <string name="a11y_label">Drone Tally Rahmen</string>
+    <string name="a11y_description">Zeigt den Tally-Rahmen (Program/Preview) über DJI Fly an. Liest keine Bildschirminhalte und keine Eingaben.</string>
+</resources>

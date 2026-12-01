@@ -1,0 +1,17 @@
+# Cloud-Server: HTTPS + Passwortschutz vor Tally Arbiter
+#
+# 1. tally.domain.de durch deine Domain ersetzen (DNS-A-Record muss auf den Server zeigen)
+# 2. Passwort-Hash erzeugen:
+#      docker run --rm caddy:2 caddy hash-password --plaintext 'DEIN-PASSWORT'
+#    und unten statt HASH_HIER_EINTRAGEN einsetzen.
+#    Benutzer + Passwort trägst du später auch in der App und in der Studio-Brücke ein.
+
+tally.domain.de {
+	encode gzip
+
+	basic_auth {
+		drohne HASH_HIER_EINTRAGEN
+	}
+
+	reverse_proxy tallyarbiter:4455
+}
