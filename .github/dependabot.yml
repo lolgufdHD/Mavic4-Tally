@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      gradle-minor:
+        update-types: [minor, patch]
+
+  # server/Dockerfile fehlt hier absichtlich: Tally Arbiter ist wegen patch-cloud-tally.js fest auf 3.3.0
+  - package-ecosystem: docker-compose
+    directories:
+      - /server
+      - /studio
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
