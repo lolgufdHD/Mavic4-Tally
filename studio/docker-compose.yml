@@ -7,7 +7,7 @@
 # (dann bei ports "4456:4456" freigeben und in Tally Arbiter Host 127.0.0.1 eintragen).
 services:
   tallyarbiter:
-    image: josephdadams/tallyarbiter:3.3.0
+    image: josephdadams/tallyarbiter:3.5.0
     restart: unless-stopped
     ports:
       - "4455:4455"
