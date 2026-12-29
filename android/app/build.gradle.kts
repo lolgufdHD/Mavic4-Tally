@@ -54,7 +54,7 @@ android {
 
 dependencies {
     // socket.io-Client (Protokoll v5, passt zu Tally Arbiter 3.x / socket.io 4.x)
-    implementation("io.socket:socket.io-client:2.1.1") {
+    implementation("io.socket:socket.io-client:2.1.2") {
         exclude(group = "org.json", module = "json")
     }
 }
